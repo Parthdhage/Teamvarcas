@@ -13,10 +13,10 @@ const Footer = () => {
             <h3>Team Varcas</h3>
             <p>Driving the future of mobility with innovation, sustainability, and engineering excellence.</p>
             <div className="social-links">
-              <a href="https://www.facebook.com/profile.php?id=61581589406727 " className="social-link"><FaFacebook /></a>
-              <a href="https://www.instagram.com/teamvarchas/" className="social-link"><FaInstagram /></a>
-              <a href="https://x.com/Varcas_kjcoemr" target='blank' className="social-link"><FaTwitter /></a>
-              <a href="https://www.linkedin.com/company/teamvarcas" className="social-link"><FaLinkedin /></a>
+              <a href="https://www.facebook.com/profile.php?id=61581589406727 " className="social-link" aria-label="Team VARCAS on Facebook"><FaFacebook /></a>
+              <a href="https://www.instagram.com/teamvarchas/" className="social-link" aria-label="Team VARCAS on Instagram"><FaInstagram /></a>
+              <a href="https://x.com/Varcas_kjcoemr" target='blank' className="social-link" aria-label="Team VARCAS on X"><FaTwitter /></a>
+              <a href="https://www.linkedin.com/company/teamvarcas" className="social-link" aria-label="Team VARCAS on LinkedIn"><FaLinkedin /></a>
             </div>
           </div>
 

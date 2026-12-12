@@ -317,3 +317,5 @@
   }
   .ebaja-right { padding-top: 6px; }
 }
+
+.participation-card:focus-visible { outline: 3px solid #ffb703; outline-offset: 5px; }

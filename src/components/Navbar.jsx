@@ -19,7 +19,7 @@ const Navbar = () => {
             rel="noopener noreferrer"
           >
             <img 
-              src="images/main.png"   // ✅ updated filename
+              src="/images/main.png"   // ✅ updated filename
               className="kjei-logo" 
               alt="KJEI Logo"
             />
@@ -31,7 +31,7 @@ const Navbar = () => {
             className="logo-link team-link"
           >
             <img 
-              src="images/mb.png"   // ✅ updated filename
+              src="/images/mb.png"   // ✅ updated filename
               className="team-logo" 
               alt="Team Varcas Logo"
             />
@@ -56,7 +56,7 @@ const Navbar = () => {
         {/* Navbar Links */}
         <div className="collapse navbar-collapse" id="navbarNav">
           <ul className="navbar-nav ms-auto">
-            {["/", "/about", "/sponsor", "/team", "/Gallery", "/contact"].map((path, i) => {
+            {["/", "/about", "/sponsor", "/team", "/gallery", "/contact"].map((path, i) => {
               const names = ["Home", "About", "Sponsor", "Team", "Gallery", "Join us"];
               return (
                 <li className="nav-item" key={path}>

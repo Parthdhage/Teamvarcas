@@ -30,6 +30,7 @@ function App() {
             <Route path="/team" element={<Team />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/forsponsors" element={<ForSponsors />} />
+            <Route path="*" element={<section className="container py-5"><h1>Page not found</h1><a href="/">Return home</a></section>} />
     
           </Routes>
         </main>

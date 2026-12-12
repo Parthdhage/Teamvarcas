@@ -35,7 +35,7 @@ export default function About() {
 
         <p>
           <strong>Team Varcas</strong> is a student-driven motorsports team from
-          <b> KJEI's K. J. College of Engineering and Management Research, Pune</b>, united by a passion for engineering innovation and
+          <b> KJEI's K. J. College of Engineering and Management Research, Pune</b>, united by a passion for engineering innovation and
           collaborative learning. We are currently designing and developing our
           first All-Terrain Vehicle, laying the foundation for our journey into
           SAE eBAJA and beyond.
@@ -68,6 +68,8 @@ export default function About() {
           onClick={goNext}
           role="button"
           tabIndex={0}
+          aria-label="Show next competition"
+          onKeyDown={event => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); goNext(); } }}
         >
           <div className="participation-image">
             <img src={current.image} alt={current.title} />

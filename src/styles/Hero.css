@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Poppins:wght@700;800&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@700;900&display=swap');
 
 :root{
@@ -50,7 +51,7 @@
 }
 
 /* Title */
-@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Poppins:wght@700;800&display=swap');
+
 
 .hero-title {
   font-family: "Mukta", "Poppins", "Noto Sans Devanagari", sans-serif;

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import "../styles/Gallery.css";
 
 /**
@@ -11,21 +11,37 @@ import "../styles/Gallery.css";
  */
 export default function Gallery({ photos: propPhotos = [], initialIndex = 0 }) {
   const sample = [
-    { src: "images/teamp.jpg" },
-    { src: "images/ak.jpg"},
-    { src: "images/chat.jpg" },
-    { src: "images/chassis.jpg" },
-    { src: "images/chat1.jpg" },
-    { src: "images/chat3.jpg" },
-    // { src: "images/c1.jpg" },
-    // { src: "images/c2.jpg" },
-    { src: "images/g1.jpg" },
-    { src: "images/g3.jpg" },
-    { src: "images/g2.jpg" },
+    { src: "/images/teamp.jpg" },
+    { src: "/images/ak.jpg"},
+    { src: "/images/chat.jpg" },
+    { src: "/images/chassis.jpg" },
+    { src: "/images/chat1.jpg" },
+    { src: "/images/chat3.jpg" },
+    // { src: "/images/c1.jpg" },
+    // { src: "/images/c2.jpg" },
+    { src: "/images/g1.jpg" },
+    { src: "/images/g3.jpg" },
+    { src: "/images/g2.jpg" },
   ];
   const photos = Array.isArray(propPhotos) && propPhotos.length ? propPhotos : sample;
   const previewIndex = Math.min(Math.max(0, Number(initialIndex) || 0), Math.max(0, photos.length - 1));
   const [openIndex, setOpenIndex] = useState(null);
+  const dialog = useRef(null);
+  const isOpen = openIndex !== null;
+  useEffect(() => {
+    if (!isOpen) return;
+    const previous = document.activeElement;
+    dialog.current?.querySelector('button')?.focus();
+    return () => previous?.focus();
+  }, [isOpen]);
+  function trapFocus(event) {
+    if (event.key !== 'Tab') return;
+    const buttons = [...dialog.current.querySelectorAll('button')];
+    if (!buttons.length) return;
+    const first = buttons[0], last = buttons[buttons.length - 1];
+    if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+    else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+  }
 
   // Hint visibility: show immediately, auto-hide after 6s; re-show on focus
   const [hintVisible, setHintVisible] = useState(true);
@@ -109,7 +125,7 @@ export default function Gallery({ photos: propPhotos = [], initialIndex = 0 }) {
 
       {/* Lightbox */}
       {openIndex !== null && (
-        <div className="gallery-lightbox" role="dialog" aria-modal="true" onClick={closeLightbox}>
+        <div className="gallery-lightbox" ref={dialog} role="dialog" aria-modal="true" aria-label="Team photo gallery" onKeyDown={trapFocus} onClick={closeLightbox}>
           <div className="gallery-lightbox-inner" onClick={(e) => e.stopPropagation()}>
             <button className="glb-close" aria-label="Close" onClick={closeLightbox}>✕</button>
 

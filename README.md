@@ -29,3 +29,5 @@ Maintenance changes add keyboard activation to the competition card, focus handl
 Open /about, focus the competition card and press Enter/Space. Open /gallery, open the dialog, Tab through its buttons, press Escape and check that focus returns to the opener. Check the site at a phone-sized width. On Netlify, refresh /gallery directly. Verify external team/form links with the team before sharing; this repo cannot guarantee the availability of third-party pages.
 
 Content and photographs need the team's approval for public reuse. No unverified membership details or competition results have been added.
+
+Run `npm test` for gallery index, navigation and image fallback tests. Preview images decode asynchronously; stacked background photos are decorative for assistive technology. For future asset optimization, obtain team-approved originals and generate responsive WebP/AVIF variants rather than replacing originals without review.

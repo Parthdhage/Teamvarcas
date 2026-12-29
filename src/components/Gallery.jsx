@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import "../styles/Gallery.css";
+import { previewPhotoIndex, adjacentPhoto, applyImageFallback } from "../gallery";
 
 /**
  * Gallery (single-preview, click-to-open)
@@ -24,7 +25,7 @@ export default function Gallery({ photos: propPhotos = [], initialIndex = 0 }) {
     { src: "/images/g2.jpg" },
   ];
   const photos = Array.isArray(propPhotos) && propPhotos.length ? propPhotos : sample;
-  const previewIndex = Math.min(Math.max(0, Number(initialIndex) || 0), Math.max(0, photos.length - 1));
+  const previewIndex = previewPhotoIndex(initialIndex, photos.length);
   const [openIndex, setOpenIndex] = useState(null);
   const dialog = useRef(null);
   const isOpen = openIndex !== null;
@@ -61,15 +62,15 @@ export default function Gallery({ photos: propPhotos = [], initialIndex = 0 }) {
     function onKey(e) {
       if (openIndex === null) return;
       if (e.key === "Escape") setOpenIndex(null);
-      if (e.key === "ArrowRight") setOpenIndex((i) => (i + 1) % photos.length);
-      if (e.key === "ArrowLeft") setOpenIndex((i) => (i - 1 + photos.length) % photos.length);
+      if (e.key === "ArrowRight") setOpenIndex((i) => adjacentPhoto(i, photos.length, 1));
+      if (e.key === "ArrowLeft") setOpenIndex((i) => adjacentPhoto(i, photos.length, -1));
     }
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [openIndex, photos.length]);
 
-  const prevIndex = (i) => (i - 1 + photos.length) % photos.length;
-  const nextIndex = (i) => (i + 1) % photos.length;
+  const prevIndex = (i) => adjacentPhoto(i, photos.length, -1);
+  const nextIndex = (i) => adjacentPhoto(i, photos.length, 1);
 
   const fallbackSVG = (w = 900, h = 600) =>
     `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='${w}' height='${h}'%3E%3Crect fill='%23eef3f6' width='100%25' height='100%25'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%23c9d4db' font-size='18'%3EImage not found%3C/text%3E%3C/svg%3E`;
@@ -82,8 +83,8 @@ export default function Gallery({ photos: propPhotos = [], initialIndex = 0 }) {
 
   function openLightbox(index) { setOpenIndex(index); }
   function closeLightbox() { setOpenIndex(null); }
-  function next() { setOpenIndex((i) => (i === null ? 0 : (i + 1) % photos.length)); }
-  function prev() { setOpenIndex((i) => (i === null ? photos.length - 1 : (i - 1 + photos.length) % photos.length)); }
+  function next() { setOpenIndex((i) => (i === null ? 0 : adjacentPhoto(i, photos.length, 1))); }
+  function prev() { setOpenIndex((i) => (i === null ? photos.length - 1 : adjacentPhoto(i, photos.length, -1))); }
 
   return (
     <section className="gallery-section" aria-label="Gallery section" style={themeStyle}>
@@ -103,8 +104,9 @@ export default function Gallery({ photos: propPhotos = [], initialIndex = 0 }) {
             src={photos[previewIndex].src}
             alt={photos[previewIndex].alt || `photo-${previewIndex + 1}`}
             className="gallery-preview-img"
-            onError={(e) => { e.currentTarget.src = fallbackSVG(); }}
+            onError={(e) => { applyImageFallback(e, fallbackSVG()); }}
             loading="lazy"
+            decoding="async"
           />
 
           {/* visible hint overlay */}
@@ -133,15 +135,15 @@ export default function Gallery({ photos: propPhotos = [], initialIndex = 0 }) {
               <img
                 className="glb-layer glb-back"
                 src={photos[prevIndex(openIndex)].src}
-                alt={photos[prevIndex(openIndex)].alt || "previous"}
-                onError={(e) => { e.currentTarget.src = fallbackSVG(1000,700); }}
+                alt="" aria-hidden="true" decoding="async"
+                onError={(e) => { applyImageFallback(e, fallbackSVG(1000,700)); }}
                 draggable="false"
               />
               <img
                 className="glb-layer glb-mid"
                 src={photos[nextIndex(openIndex)].src}
-                alt={photos[nextIndex(openIndex)].alt || "next"}
-                onError={(e) => { e.currentTarget.src = fallbackSVG(1000,700); }}
+                alt="" aria-hidden="true" decoding="async"
+                onError={(e) => { applyImageFallback(e, fallbackSVG(1000,700)); }}
                 draggable="false"
               />
               <div className="glb-main-wrap">
@@ -151,7 +153,7 @@ export default function Gallery({ photos: propPhotos = [], initialIndex = 0 }) {
                   className="glb-main"
                   src={photos[openIndex].src}
                   alt={photos[openIndex].alt || `photo-${openIndex + 1}`}
-                  onError={(e) => { e.currentTarget.src = fallbackSVG(1200,900); }}
+                  onError={(e) => { applyImageFallback(e, fallbackSVG(1200,900)); }}
                   draggable="false"
                 />
 

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { previewPhotoIndex, adjacentPhoto, useImageFallback } from '../src/gallery.js';
+import { previewPhotoIndex, adjacentPhoto, applyImageFallback } from '../src/gallery.js';
 test('clamps fractional and invalid initial indexes', () => {
   assert.equal(previewPhotoIndex(1.9, 3), 1);
   assert.equal(previewPhotoIndex(Infinity, 3), 0);
@@ -14,6 +14,6 @@ test('wraps gallery navigation', () => {
 test('does not repeatedly replace a failed fallback', () => {
   let count = 0;
   const el = { get src() { return 'fallback'; }, set src(value) { if (value) count++; } };
-  useImageFallback({ currentTarget: el }, 'fallback');
+  applyImageFallback({ currentTarget: el }, 'fallback');
   assert.equal(count, 0);
 });

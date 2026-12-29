@@ -8,6 +8,6 @@ export function adjacentPhoto(index, length, direction) {
   return ((index + direction) % length + length) % length;
 }
 
-export function useImageFallback(event, fallback) {
+export function applyImageFallback(event, fallback) {
   if (event.currentTarget.src !== fallback) event.currentTarget.src = fallback;
 }

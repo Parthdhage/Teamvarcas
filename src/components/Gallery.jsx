@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import "../styles/Gallery.css";
-import { previewPhotoIndex, adjacentPhoto, useImageFallback } from "../gallery";
+import { previewPhotoIndex, adjacentPhoto, applyImageFallback } from "../gallery";
 
 /**
  * Gallery (single-preview, click-to-open)
@@ -104,7 +104,7 @@ export default function Gallery({ photos: propPhotos = [], initialIndex = 0 }) {
             src={photos[previewIndex].src}
             alt={photos[previewIndex].alt || `photo-${previewIndex + 1}`}
             className="gallery-preview-img"
-            onError={(e) => { useImageFallback(e, fallbackSVG()); }}
+            onError={(e) => { applyImageFallback(e, fallbackSVG()); }}
             loading="lazy"
             decoding="async"
           />
@@ -136,14 +136,14 @@ export default function Gallery({ photos: propPhotos = [], initialIndex = 0 }) {
                 className="glb-layer glb-back"
                 src={photos[prevIndex(openIndex)].src}
                 alt="" aria-hidden="true" decoding="async"
-                onError={(e) => { useImageFallback(e, fallbackSVG(1000,700)); }}
+                onError={(e) => { applyImageFallback(e, fallbackSVG(1000,700)); }}
                 draggable="false"
               />
               <img
                 className="glb-layer glb-mid"
                 src={photos[nextIndex(openIndex)].src}
                 alt="" aria-hidden="true" decoding="async"
-                onError={(e) => { useImageFallback(e, fallbackSVG(1000,700)); }}
+                onError={(e) => { applyImageFallback(e, fallbackSVG(1000,700)); }}
                 draggable="false"
               />
               <div className="glb-main-wrap">
@@ -153,7 +153,7 @@ export default function Gallery({ photos: propPhotos = [], initialIndex = 0 }) {
                   className="glb-main"
                   src={photos[openIndex].src}
                   alt={photos[openIndex].alt || `photo-${openIndex + 1}`}
-                  onError={(e) => { e.currentTarget.src = fallbackSVG(1200,900); }}
+                  onError={(e) => { applyImageFallback(e, fallbackSVG(1200,900)); }}
                   draggable="false"
                 />
 
